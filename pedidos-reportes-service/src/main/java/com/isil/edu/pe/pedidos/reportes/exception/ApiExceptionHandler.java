@@ -14,4 +14,18 @@ public class ApiExceptionHandler {
     problem.setTitle("Pedido no encontrado");
     return problem;
   }
+
+  @ExceptionHandler(EstadoRevisionInvalidoException.class)
+  public ProblemDetail estadoInvalido(EstadoRevisionInvalidoException e) {
+    ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
+    problem.setTitle("Estado de revisión inválido");
+    return problem;
+  }
+
+  @ExceptionHandler(PedidosServicioNoDisponibleException.class)
+  public ProblemDetail pedidosNoDisponible(PedidosServicioNoDisponibleException e) {
+    ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE, e.getMessage());
+    problem.setTitle("Dependencia no disponible");
+    return problem;
+  }
 }
