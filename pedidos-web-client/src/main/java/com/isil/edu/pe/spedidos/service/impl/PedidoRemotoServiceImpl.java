@@ -4,6 +4,8 @@ import com.isil.edu.pe.spedidos.client.inventario.InventarioClient;
 import com.isil.edu.pe.spedidos.client.inventario.dto.ProductoInventarioResponse;
 import com.isil.edu.pe.spedidos.controller.dto.CrearPedidoRequest;
 import com.isil.edu.pe.spedidos.controller.dto.PedidoDto;
+import com.isil.edu.pe.spedidos.controller.dto.RegistrarRevisionRequest;
+import com.isil.edu.pe.spedidos.controller.dto.RevisionRegistradaDto;
 import com.isil.edu.pe.spedidos.exception.PedidoException;
 import com.isil.edu.pe.spedidos.exception.PedidosRemotoException;
 import com.isil.edu.pe.spedidos.service.PedidoRemotoService;
@@ -147,6 +149,38 @@ public class PedidoRemotoServiceImpl implements PedidoRemotoService {
       throw new PedidosRemotoException("Resultado no confirmado. Consultar pedidos y stock antes de repetir.", e);
     } catch (RestClientException e) {
       throw new PedidosRemotoException("Resultado no confirmado. Consultar pedidos y stock antes de repetir.", e);
+    }
+  }
+
+  @Override
+  public RevisionRegistradaDto registrarRevision(long pedidoId, String observacion) {
+    try {
+      var result = http.post()
+          .uri("/api/v1/pedidos/{id}/revisiones", pedidoId)
+          .body(new RegistrarRevisionRequest(observacion))
+          .retrieve()
+          .body(RevisionRegistradaDto.class);
+      if (result == null || result.getPedidoId() == null) {
+        throw new PedidosRemotoException(
+            "Resultado de revisión no confirmado. Consulte el estado del pedido antes de reintentar.", null);
+      }
+      return result;
+    } catch (RestClientResponseException e) {
+      int status = e.getStatusCode().value();
+      if (status == 400) {
+        throw new PedidoException("Datos de revisión inválidos. Ingrese una observación válida.", e);
+      }
+      if (status == 404) {
+        throw new PedidoException("No se encontró el pedido #" + pedidoId + ".", e);
+      }
+      if (status == 409) {
+        throw new PedidoException("El pedido #" + pedidoId + " ya fue revisado anteriormente.", e);
+      }
+      throw new PedidosRemotoException(
+          "No fue posible confirmar la revisión mediante API Gateway. Consulte el estado antes de reintentar.", e);
+    } catch (RestClientException e) {
+      throw new PedidosRemotoException(
+          "No fue posible comunicarse con API Gateway para registrar la revisión. Consulte el estado antes de reintentar.", e);
     }
   }
 

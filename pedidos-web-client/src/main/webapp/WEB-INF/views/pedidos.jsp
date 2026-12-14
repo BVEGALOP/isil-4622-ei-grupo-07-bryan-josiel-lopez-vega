@@ -109,11 +109,19 @@
                 </p>
             </div>
 
-            <c:url var="reportePedidosUrl" value="/reportes/pedidos"/>
-            <a href="${reportePedidosUrl}" class="boton-link boton-link-primario">
-                <span aria-hidden="true">▦</span>
-                Ver reporte de pedidos
-            </a>
+            <div class="acciones-cabecera">
+                <c:url var="supervisionPedidosUrl" value="/supervision/pedidos"/>
+                <a href="${supervisionPedidosUrl}" class="boton-link boton-link-secundario">
+                    <span aria-hidden="true">✓</span>
+                    Supervisión de pedidos
+                </a>
+
+                <c:url var="reportePedidosUrl" value="/reportes/pedidos"/>
+                <a href="${reportePedidosUrl}" class="boton-link boton-link-primario">
+                    <span aria-hidden="true">▦</span>
+                    Ver reporte de pedidos
+                </a>
+            </div>
         </div>
 
         <div class="tabla-scroll">

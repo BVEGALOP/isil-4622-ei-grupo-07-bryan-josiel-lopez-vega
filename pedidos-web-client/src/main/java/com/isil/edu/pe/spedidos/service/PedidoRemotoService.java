@@ -2,6 +2,7 @@ package com.isil.edu.pe.spedidos.service;
 
 import com.isil.edu.pe.spedidos.client.inventario.dto.ProductoInventarioResponse;
 import com.isil.edu.pe.spedidos.controller.dto.PedidoDto;
+import com.isil.edu.pe.spedidos.controller.dto.RevisionRegistradaDto;
 import com.isil.edu.pe.spedidos.exception.PedidoException;
 import com.isil.edu.pe.spedidos.service.impl.PedidoRemotoServiceImpl;
 import java.util.List;
@@ -196,5 +197,7 @@ public interface PedidoRemotoService {
    * @return lista de pedidos registrados en el sistema
    */
   List<PedidoDto> listarPedidos();
+
+  RevisionRegistradaDto registrarRevision(long pedidoId, String observacion);
 
 }
