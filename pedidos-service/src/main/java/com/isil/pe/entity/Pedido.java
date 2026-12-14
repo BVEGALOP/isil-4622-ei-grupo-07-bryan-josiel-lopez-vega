@@ -41,6 +41,9 @@ public class Pedido {
   @Column(nullable = false)
   private LocalDateTime fecha;
 
+  @Column(nullable = false)
+  private boolean revisado = false;
+
   public Pedido() {
   }
 
@@ -53,10 +56,16 @@ public class Pedido {
     this.cantidad = cantidad;
     this.total = total;
     this.fecha = LocalDateTime.now();
+    this.revisado = false;
   }
 
   public Pedido(Long id, String cliente, String productoCodigo, String productoNombre, BigDecimal precioUnitario,
       int cantidad, BigDecimal total, LocalDateTime fecha) {
+    this(id, cliente, productoCodigo, productoNombre, precioUnitario, cantidad, total, fecha, false);
+  }
+
+  public Pedido(Long id, String cliente, String productoCodigo, String productoNombre, BigDecimal precioUnitario,
+      int cantidad, BigDecimal total, LocalDateTime fecha, boolean revisado) {
     this.id = id;
     this.cliente = cliente;
     this.productoCodigo = productoCodigo;
@@ -65,6 +74,7 @@ public class Pedido {
     this.cantidad = cantidad;
     this.total = total;
     this.fecha = fecha;
+    this.revisado = revisado;
   }
 
   public Long getId() {
@@ -129,5 +139,13 @@ public class Pedido {
 
   public void setFecha(LocalDateTime fecha) {
     this.fecha = fecha;
+  }
+
+  public boolean isRevisado() {
+    return revisado;
+  }
+
+  public void setRevisado(boolean revisado) {
+    this.revisado = revisado;
   }
 }
